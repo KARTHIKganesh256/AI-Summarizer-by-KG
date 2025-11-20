@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Technical Architecture of AI Notes Summarizer - NLP + CNN workflow, preprocessing pipeline, and model details">
+    <title>Technical Architecture - AI Notes Summarizer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="scroll-progress"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🧠</span>
+                <span class="logo-text">AI Summarizer</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="features.html" class="nav-link">Features</a></li>
+                <li><a href="architecture.html" class="nav-link active">Architecture</a></li>
+                <li><a href="summarizer.html" class="nav-link">Try It</a></li>
+                <li><a href="research.html" class="nav-link">Research</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Technical Architecture</h1>
+            <p class="page-subtitle">Deep dive into the NLP + CNN workflow and system design</p>
+        </div>
+    </section>
+
+    <section class="architecture-section">
+        <div class="container">
+            <div class="architecture-overview">
+                <h2 class="section-title">System Overview</h2>
+                <p class="section-description">
+                    Our AI Notes Summarizer combines state-of-the-art Natural Language Processing with Convolutional Neural Networks 
+                    to deliver accurate, context-aware summaries. The system processes documents through multiple stages, from 
+                    preprocessing to final summary generation.
+                </p>
+            </div>
+
+            <div class="workflow-diagram">
+                <h2 class="section-title">NLP + CNN Workflow</h2>
+                <div class="workflow-steps">
+                    <div class="workflow-step" data-aos="fade-right">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Input Processing</h3>
+                            <p>Document upload (PDF, DOCX, TXT) → Text extraction → Language detection</p>
+                        </div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step" data-aos="fade-right" data-aos-delay="100">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Preprocessing Pipeline</h3>
+                            <p>Tokenization → Sentence segmentation → Formula/definition detection → Cleaning</p>
+                        </div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step" data-aos="fade-right" data-aos-delay="200">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>CNN Feature Extraction</h3>
+                            <p>Convolutional layers extract hierarchical features → Sentence importance scoring</p>
+                        </div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step" data-aos="fade-right" data-aos-delay="300">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Abstractive Summarization</h3>
+                            <p>Transformer models (T5/BART/PEGASUS) generate abstractive summaries</p>
+                        </div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step" data-aos="fade-right" data-aos-delay="400">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h3>Hallucination Reduction</h3>
+                            <p>Rule engine validates facts → Fact-checking → Consistency verification</p>
+                        </div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step" data-aos="fade-right" data-aos-delay="500">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <h3>Evaluation & Output</h3>
+                            <p>ROUGE/BERTScore metrics → Final summary generation → Formatting</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="architecture-details">
+                <div class="detail-card">
+                    <h3>Preprocessing Pipeline</h3>
+                    <ul>
+                        <li><strong>Text Extraction:</strong> PyPDF2, python-docx for multi-format support</li>
+                        <li><strong>Tokenization:</strong> SentencePiece, BPE tokenization for subword units</li>
+                        <li><strong>Sentence Segmentation:</strong> NLTK, spaCy for accurate sentence boundaries</li>
+                        <li><strong>Formula Detection:</strong> Regex patterns + LaTeX parser for mathematical expressions</li>
+                        <li><strong>Definition Extraction:</strong> Named Entity Recognition (NER) for key terms</li>
+                        <li><strong>Cleaning:</strong> Remove noise, normalize whitespace, handle special characters</li>
+                    </ul>
+                </div>
+
+                <div class="detail-card">
+                    <h3>CNN-based Sentence Feature Extraction</h3>
+                    <ul>
+                        <li><strong>Architecture:</strong> Multi-layer CNN with varying kernel sizes (3, 5, 7)</li>
+                        <li><strong>Embeddings:</strong> Pre-trained word embeddings (Word2Vec, GloVe, FastText)</li>
+                        <li><strong>Feature Maps:</strong> Convolutional filters capture n-gram patterns</li>
+                        <li><strong>Pooling:</strong> Max-pooling extracts most important features</li>
+                        <li><strong>Sentence Scoring:</strong> Fully connected layers compute importance scores</li>
+                        <li><strong>Output:</strong> Ranked sentences for extractive summarization</li>
+                    </ul>
+                </div>
+
+                <div class="detail-card">
+                    <h3>Transformer-based Abstractive Summarization</h3>
+                    <ul>
+                        <li><strong>Model Variants:</strong> T5, BART, GPT-2, PEGASUS (fine-tuned on academic texts)</li>
+                        <li><strong>Encoder-Decoder:</strong> Bidirectional encoder, autoregressive decoder</li>
+                        <li><strong>Attention Mechanism:</strong> Multi-head self-attention for context understanding</li>
+                        <li><strong>Fine-tuning:</strong> Trained on CNN/DailyMail, XSum, and custom academic datasets</li>
+                        <li><strong>Generation:</strong> Beam search with length penalty for diverse summaries</li>
+                        <li><strong>Length Control:</strong> Adjustable min/max length based on user preference</li>
+                    </ul>
+                </div>
+
+                <div class="detail-card">
+                    <h3>ROUGE/BERTScore Hybrid Evaluation</h3>
+                    <ul>
+                        <li><strong>ROUGE Metrics:</strong> ROUGE-1 (unigram), ROUGE-2 (bigram), ROUGE-L (LCS)</li>
+                        <li><strong>BERTScore:</strong> Contextual embeddings for semantic similarity</li>
+                        <li><strong>Hybrid Scoring:</strong> Weighted combination of ROUGE and BERTScore</li>
+                        <li><strong>Quality Threshold:</strong> Minimum score requirements before output</li>
+                        <li><strong>Real-time Evaluation:</strong> Metrics computed during generation</li>
+                        <li><strong>Feedback Loop:</strong> Scores used to improve model selection</li>
+                    </ul>
+                </div>
+
+                <div class="detail-card">
+                    <h3>Hallucination-reduction Rule Engine</h3>
+                    <ul>
+                        <li><strong>Fact Verification:</strong> Cross-reference with source document</li>
+                        <li><strong>Entity Consistency:</strong> Ensure named entities match original text</li>
+                        <li><strong>Formula Preservation:</strong> Mathematical expressions must be exact</li>
+                        <li><strong>Definition Validation:</strong> Key definitions cannot be paraphrased incorrectly</li>
+                        <li><strong>Contradiction Detection:</strong> Flag sentences that contradict source</li>
+                        <li><strong>Confidence Scoring:</strong> Low-confidence sentences are flagged or removed</li>
+                    </ul>
+                </div>
+
+                <div class="detail-card">
+                    <h3>Model Variants</h3>
+                    <div class="model-grid">
+                        <div class="model-item">
+                            <h4>T5 (Text-to-Text Transfer Transformer)</h4>
+                            <p>Unified framework for all NLP tasks. Excellent for abstractive summarization.</p>
+                        </div>
+                        <div class="model-item">
+                            <h4>BART (Bidirectional Auto-Regressive Transformer)</h4>
+                            <p>Denoising autoencoder, great for text generation tasks.</p>
+                        </div>
+                        <div class="model-item">
+                            <h4>GPT-2</h4>
+                            <p>Generative pre-trained transformer, fine-tuned for summarization.</p>
+                        </div>
+                        <div class="model-item">
+                            <h4>PEGASUS</h4>
+                            <p>Pre-training with Gap-Sentences for Abstractive Summarization.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="architecture-diagram">
+                <h2 class="section-title">System Architecture Diagram</h2>
+                <div class="diagram-container">
+                    <svg viewBox="0 0 800 600" class="architecture-svg">
+                        <!-- Input Layer -->
+                        <rect x="50" y="50" width="150" height="80" rx="10" class="diagram-box"/>
+                        <text x="125" y="90" text-anchor="middle" class="diagram-text">Input Document</text>
+                        
+                        <!-- Preprocessing -->
+                        <rect x="250" y="50" width="150" height="80" rx="10" class="diagram-box"/>
+                        <text x="325" y="90" text-anchor="middle" class="diagram-text">Preprocessing</text>
+                        
+                        <!-- CNN -->
+                        <rect x="450" y="50" width="150" height="80" rx="10" class="diagram-box"/>
+                        <text x="525" y="90" text-anchor="middle" class="diagram-text">CNN Feature Extraction</text>
+                        
+                        <!-- Transformer -->
+                        <rect x="250" y="200" width="150" height="80" rx="10" class="diagram-box"/>
+                        <text x="325" y="240" text-anchor="middle" class="diagram-text">Transformer Model</text>
+                        
+                        <!-- Rule Engine -->
+                        <rect x="450" y="200" width="150" height="80" rx="10" class="diagram-box"/>
+                        <text x="525" y="240" text-anchor="middle" class="diagram-text">Rule Engine</text>
+                        
+                        <!-- Evaluation -->
+                        <rect x="250" y="350" width="150" height="80" rx="10" class="diagram-box"/>
+                        <text x="325" y="390" text-anchor="middle" class="diagram-text">Evaluation</text>
+                        
+                        <!-- Output -->
+                        <rect x="450" y="350" width="150" height="80" rx="10" class="diagram-box"/>
+                        <text x="525" y="390" text-anchor="middle" class="diagram-text">Summary Output</text>
+                        
+                        <!-- Arrows -->
+                        <path d="M 200 90 L 250 90" class="diagram-arrow"/>
+                        <path d="M 400 90 L 450 90" class="diagram-arrow"/>
+                        <path d="M 525 130 L 525 200" class="diagram-arrow"/>
+                        <path d="M 400 240 L 450 240" class="diagram-arrow"/>
+                        <path d="M 525 280 L 525 350" class="diagram-arrow"/>
+                        <path d="M 400 390 L 450 390" class="diagram-arrow"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AI Notes Summarizer</h3>
+                    <p>Powered by NLP & CNN Technology</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="architecture.html">Architecture</a></li>
+                        <li><a href="summarizer.html">Try It</a></li>
+                        <li><a href="research.html">Research</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="research.html#metrics">Metrics</a></li>
+                        <li><a href="research.html#future">Future Scope</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Developer</h4>
+                    <p>Karthik Ganesh</p>
+                    <p>IARE – CSE (AI & ML)</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Notes Summarizer. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="chatbot-container" id="chatbot">
+        <div class="chatbot-toggle" id="chatbotToggle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </div>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <h3>AI Assistant</h3>
+                <button class="chatbot-close" id="chatbotClose">×</button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="chatbot-message bot">
+                    <p>Hello! I'm your AI assistant. How can I help you with the summarizer?</p>
+                </div>
+            </div>
+            <div class="chatbot-input-container">
+                <input type="text" id="chatbotInput" placeholder="Ask me anything..." />
+                <button id="chatbotSend">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
+

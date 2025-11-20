@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Try the AI Notes Summarizer - Upload documents or paste text to get smart summaries">
+    <title>Try the Summarizer - AI Notes Summarizer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="scroll-progress"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🧠</span>
+                <span class="logo-text">AI Summarizer</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="features.html" class="nav-link">Features</a></li>
+                <li><a href="architecture.html" class="nav-link">Architecture</a></li>
+                <li><a href="summarizer.html" class="nav-link active">Try It</a></li>
+                <li><a href="research.html" class="nav-link">Research</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">AI Notes Summarizer</h1>
+            <p class="page-subtitle">Transform your notes into concise, accurate summaries</p>
+        </div>
+    </section>
+
+    <section class="summarizer-section">
+        <div class="container">
+            <div class="summarizer-container">
+                <!-- Input Section -->
+                <div class="summarizer-input">
+                    <h2>Input Your Content</h2>
+                    
+                    <div class="input-tabs">
+                        <button class="tab-btn active" data-tab="text">Paste Text</button>
+                        <button class="tab-btn" data-tab="file">Upload File</button>
+                    </div>
+
+                    <div class="tab-content active" id="text-tab">
+                        <textarea 
+                            id="textInput" 
+                            class="text-input" 
+                            placeholder="Paste your notes here... (Minimum 100 words recommended)"
+                            rows="12"
+                        ></textarea>
+                        <div class="input-stats">
+                            <span id="wordCount">0 words</span>
+                            <span id="charCount">0 characters</span>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="file-tab">
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p>Drag and drop your file here, or <span class="file-browse">browse</span></p>
+                            <p class="file-formats">Supports: PDF, DOCX, TXT (Max 10MB)</p>
+                            <input type="file" id="fileInput" accept=".pdf,.docx,.txt" hidden>
+                        </div>
+                        <div class="file-info" id="fileInfo" style="display: none;">
+                            <div class="file-item">
+                                <span class="file-name" id="fileName"></span>
+                                <button class="file-remove" id="fileRemove">×</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="summarizer-options">
+                        <div class="option-group">
+                            <label for="summaryLength">Summary Length</label>
+                            <select id="summaryLength" class="select-input">
+                                <option value="short">Short (20-30% of original)</option>
+                                <option value="medium" selected>Medium (40-50% of original)</option>
+                                <option value="long">Long (60-70% of original)</option>
+                            </select>
+                        </div>
+
+                        <div class="option-group">
+                            <label for="language">Language</label>
+                            <select id="language" class="select-input">
+                                <option value="en" selected>English</option>
+                                <option value="es">Spanish</option>
+                                <option value="fr">French</option>
+                                <option value="de">German</option>
+                                <option value="it">Italian</option>
+                                <option value="pt">Portuguese</option>
+                                <option value="zh">Chinese</option>
+                                <option value="ja">Japanese</option>
+                                <option value="ko">Korean</option>
+                                <option value="hi">Hindi</option>
+                            </select>
+                        </div>
+
+                        <div class="option-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="cnnMode" checked>
+                                <span>Use CNN-enhanced processing</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-large" id="summarizeBtn">
+                        <span>Generate Summary</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Output Section -->
+                <div class="summarizer-output">
+                    <div class="output-header">
+                        <h2>Generated Summary</h2>
+                        <div class="output-actions">
+                            <button class="btn-icon" id="downloadPdf" title="Download as PDF">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </button>
+                            <button class="btn-icon" id="downloadTxt" title="Download as TXT">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                            </button>
+                            <button class="btn-icon" id="resummarizeBtn" title="Re-summarize using CNN mode">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="23 4 23 10 17 10"></polyline>
+                                    <polyline points="1 20 1 14 7 14"></polyline>
+                                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="output-content" id="outputContent">
+                        <div class="output-placeholder">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                            </svg>
+                            <p>Your summary will appear here</p>
+                            <p class="placeholder-hint">Upload a document or paste text to get started</p>
+                        </div>
+                    </div>
+
+                    <div class="output-metrics" id="outputMetrics" style="display: none;">
+                        <div class="metric-item">
+                            <span class="metric-label">ROUGE-1 Score:</span>
+                            <span class="metric-value" id="rouge1">-</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">ROUGE-2 Score:</span>
+                            <span class="metric-value" id="rouge2">-</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">BERTScore:</span>
+                            <span class="metric-value" id="bertscore">-</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Compression Ratio:</span>
+                            <span class="metric-value" id="compression">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner">
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+            <p>Processing your document...</p>
+            <p class="loading-status" id="loadingStatus">Initializing AI models</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AI Notes Summarizer</h3>
+                    <p>Powered by NLP & CNN Technology</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="architecture.html">Architecture</a></li>
+                        <li><a href="summarizer.html">Try It</a></li>
+                        <li><a href="research.html">Research</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="research.html#metrics">Metrics</a></li>
+                        <li><a href="research.html#future">Future Scope</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Developer</h4>
+                    <p>Karthik Ganesh</p>
+                    <p>IARE – CSE (AI & ML)</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Notes Summarizer. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="chatbot-container" id="chatbot">
+        <div class="chatbot-toggle" id="chatbotToggle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </div>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <h3>AI Assistant</h3>
+                <button class="chatbot-close" id="chatbotClose">×</button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="chatbot-message bot">
+                    <p>Hello! I'm your AI assistant. How can I help you with the summarizer?</p>
+                </div>
+            </div>
+            <div class="chatbot-input-container">
+                <input type="text" id="chatbotInput" placeholder="Ask me anything..." />
+                <button id="chatbotSend">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/summarizer.js"></script>
+</body>
+</html>
+

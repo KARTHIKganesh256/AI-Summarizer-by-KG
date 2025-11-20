@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About AI Notes Summarizer - Developer Karthik Ganesh from IARE CSE (AI & ML)">
+    <title>About - AI Notes Summarizer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="scroll-progress"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🧠</span>
+                <span class="logo-text">AI Summarizer</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="features.html" class="nav-link">Features</a></li>
+                <li><a href="architecture.html" class="nav-link">Architecture</a></li>
+                <li><a href="summarizer.html" class="nav-link">Try It</a></li>
+                <li><a href="research.html" class="nav-link">Research</a></li>
+                <li><a href="about.html" class="nav-link active">About</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">About</h1>
+            <p class="page-subtitle">Learn about the project and developer</p>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-card">
+                    <div class="developer-info">
+                        <div class="developer-avatar">
+                            <span class="avatar-icon">👨‍💻</span>
+                        </div>
+                        <h2>Karthik Ganesh</h2>
+                        <p class="developer-role">Developer & Researcher</p>
+                        <p class="developer-institution">IARE – CSE (AI & ML)</p>
+                    </div>
+                </div>
+
+                <div class="about-card">
+                    <h2>Project Motivation</h2>
+                    <p>
+                        As a student in the field of Artificial Intelligence and Machine Learning, I've experienced firsthand 
+                        the challenge of processing vast amounts of academic content. Lecture notes, research papers, and 
+                        documentation can be overwhelming, making it difficult to extract key information efficiently.
+                    </p>
+                    <p>
+                        This project was born from a desire to leverage cutting-edge NLP and deep learning techniques to solve 
+                        a real-world problem faced by students and professionals alike. By combining the power of Convolutional 
+                        Neural Networks for feature extraction with transformer-based models for abstractive summarization, 
+                        I aimed to create a tool that not only saves time but also enhances learning outcomes.
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <h2>Project Goals</h2>
+                    <ul class="goals-list">
+                        <li>
+                            <strong>Accessibility:</strong> Make advanced AI summarization accessible to students and 
+                            professionals without requiring technical expertise
+                        </li>
+                        <li>
+                            <strong>Accuracy:</strong> Achieve high-quality summaries with minimal hallucination through 
+                            hybrid extractive-abstractive approaches
+                        </li>
+                        <li>
+                            <strong>Efficiency:</strong> Reduce reading time by 60-80% while preserving critical information 
+                            and context
+                        </li>
+                        <li>
+                            <strong>Innovation:</strong> Explore the synergy between CNN feature extraction and transformer 
+                            models for improved summarization quality
+                        </li>
+                        <li>
+                            <strong>Education:</strong> Contribute to the field of NLP research while providing practical 
+                            value to the academic community
+                        </li>
+                        <li>
+                            <strong>Scalability:</strong> Build a system that can handle diverse document types and languages 
+                            with consistent performance
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="about-card">
+                    <h2>Technical Journey</h2>
+                    <p>
+                        The development of this project involved extensive research into state-of-the-art summarization 
+                        techniques, including:
+                    </p>
+                    <ul>
+                        <li>Fine-tuning transformer models (T5, BART, PEGASUS) on academic datasets</li>
+                        <li>Implementing CNN architectures for hierarchical feature extraction</li>
+                        <li>Developing rule-based systems for hallucination reduction</li>
+                        <li>Creating evaluation pipelines using ROUGE and BERTScore metrics</li>
+                        <li>Building a scalable FastAPI backend for production deployment</li>
+                        <li>Designing an intuitive, modern web interface</li>
+                    </ul>
+                </div>
+
+                <div class="about-card" id="contact">
+                    <h2>Contact</h2>
+                    <p>
+                        I'd love to hear your feedback, suggestions, or questions about the AI Notes Summarizer. 
+                        Whether you're a student, researcher, or professional, your input helps improve the system.
+                    </p>
+                    
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">Name</label>
+                            <input type="text" id="contactName" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email</label>
+                            <input type="email" id="contactEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">Subject</label>
+                            <input type="text" id="contactSubject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" name="message" rows="6" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+
+                    <div class="contact-alert" id="contactAlert" style="display: none;">
+                        <p>Thank you for your message! I'll get back to you soon.</p>
+                    </div>
+                </div>
+
+                <div class="about-card">
+                    <h2>Acknowledgments</h2>
+                    <p>
+                        This project would not have been possible without the open-source community and the researchers 
+                        who have contributed to the field of Natural Language Processing. Special thanks to:
+                    </p>
+                    <ul>
+                        <li>The Hugging Face team for providing pre-trained models and libraries</li>
+                        <li>Researchers behind T5, BART, PEGASUS, and other transformer architectures</li>
+                        <li>The academic community for creating and maintaining evaluation datasets</li>
+                        <li>IARE faculty for guidance and support throughout the project</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AI Notes Summarizer</h3>
+                    <p>Powered by NLP & CNN Technology</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="architecture.html">Architecture</a></li>
+                        <li><a href="summarizer.html">Try It</a></li>
+                        <li><a href="research.html">Research</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="research.html#metrics">Metrics</a></li>
+                        <li><a href="research.html#future">Future Scope</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Developer</h4>
+                    <p>Karthik Ganesh</p>
+                    <p>IARE – CSE (AI & ML)</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Notes Summarizer. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="chatbot-container" id="chatbot">
+        <div class="chatbot-toggle" id="chatbotToggle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </div>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <h3>AI Assistant</h3>
+                <button class="chatbot-close" id="chatbotClose">×</button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="chatbot-message bot">
+                    <p>Hello! I'm your AI assistant. How can I help you with the summarizer?</p>
+                </div>
+            </div>
+            <div class="chatbot-input-container">
+                <input type="text" id="chatbotInput" placeholder="Ask me anything..." />
+                <button id="chatbotSend">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
+
